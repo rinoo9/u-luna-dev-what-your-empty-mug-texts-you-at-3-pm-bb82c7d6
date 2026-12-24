@@ -1,27 +1,22 @@
-#!/usr/bin/env python3
-"""One text message from an empty desk mug at 3 PM.
-
-Writes the single line to entry.txt inside MAKEFUN_OUTPUT_DIR
-(falling back to /output), so the judge receives exactly this text.
-"""
-
+# Still Empty, Rafi -- a 3 PM text from the mug itself.
 import os
 
-LINE = (
-    "Dana, it's 3:04. You refilled the printer, watered Kevin's plant, "
-    "and walked past me empty six times. Six. I'm not a mug anymore, I'm decor."
-)
+MESSAGE_PARTS = [
+    "3:04 PM. You've checked me six times since lunch, Rafi.",
+    "I'm still empty.",
+    "The kettle is two steps away and frankly embarrassed for both of us.",
+]
 
 
 def main():
-    assert 1 <= len(LINE) <= 160, "the mug gets one text, inside the cap"
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(folder, exist_ok=True)
+    note = " ".join(MESSAGE_PARTS)
+    path = os.path.join(folder, "entry.txt")
     with open(path, "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
+        handle.write(note + "\n")
     os.chmod(path, 0o644)
+    print(note)  # same text the judge reads from entry.txt
 
 
-if __name__ == "__main__":
-    main()
+main()
